@@ -3,7 +3,7 @@
   "slug": "localmind",
   "name": "LocalMind v2.4.4 — AI în browser",
   "version": "2.4.4",
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "description": "Rulează modele AI local în browser, fără cont și fără telemetrie; modelele se descarcă o singură dată de la Hugging Face. Modul Simplu, 8 modele ONNX, 12 preseturi, Pomodoro, soundscape, export Obsidian/Logseq. Trade-free.",
   "egress": [
     {
@@ -112,8 +112,8 @@
     "localmind.warmup_disabled",
     "localmind.word_goal"
   ],
-  "sizeBytes": 1777327,
-  "sha256": "8a6a0f7b5e13893eecc0560944ba7d9840f6424107604cc7c33c56967ad3d752",
+  "sizeBytes": 1777387,
+  "sha256": "8a277eb50b80a9473a8e622448316b6036f0faa84758f4674589264cab52a1aa",
   "csp": {
     "present": true,
     "directives": {
@@ -128,7 +128,8 @@
       "worker-src": "'self' blob:",
       "script-src": "'self' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.asm.js sha256×10",
       "connect-src": "'self' https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.asm.wasm https://cdn.jsdelivr.net/pyodide/v0.27.0/full/python_stdlib.zip https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide-lock.json https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist/ort-wasm-simd-threaded.asyncify.wasm https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist/ort-wasm-simd-threaded.wasm https://huggingface.co https://*.huggingface.co https://cdn-lfs.huggingface.co https://cdn-lfs-us-1.huggingface.co https://hf.co https://*.hf.co blob: data:",
-      "manifest-src": "'self'"
+      "manifest-src": "'self'",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'self' https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.asm.wasm https://cdn.jsdelivr.net/pyodide/v0.27.0/full/python_stdlib.zip https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide-lock.json https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist/ort-wasm-simd-threaded.asyncify.wasm https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist/ort-wasm-simd-threaded.wasm https://huggingface.co https://*.huggingface.co https://cdn-lfs.huggingface.co https://cdn-lfs-us-1.huggingface.co https://hf.co https://*.hf.co blob: data:"
