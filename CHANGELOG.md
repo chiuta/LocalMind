@@ -1,5 +1,10 @@
 # Jurnal de modificări
 
+## 2.5.0 — 2026-11-29
+
+- Nou: **Mod avion** (buton în bara de jos, 8 limbi; neromânele asistate de AI): blochează din pagină cererile `fetch`, XHR, `sendBeacon` și WebSocket către alte origini, deci și descărcarea modelelor; merg doar modelele deja descărcate. Limite: nu oprește încărcarea de scripturi (de exemplu Pyodide, restrâns doar de CSP) și nu înlocuiește modul avion al dispozitivului. Starea se păstrează între sesiuni. Test nou: `tests/airplane.test.mjs`.
+- Existau deja: lista de modele cu dimensiuni, comutatorul „Mod Offline” (parțial), UI în 8 limbi. Dimensiunile din listă rămân estimări neverificate.
+
 ## 2.4.4 — 2026-11-20
 
 - Reparat: așezarea mesajelor în conversație. Ora, butoanele (✏ 🔊 ☆ 📌), timpul de citire și „Răspunsuri rapide” sunt copii ai aceluiași rând flex ca avatarul și corpul mesajului, deci îl strângeau: într-o conversație încărcată, corpul mesajului AI avea 278 px la 1280 px, 83 px la 768 px și 0 px la 375 px (mesajul nu se vedea), iar chip-urile „Răspunsuri rapide” erau întinse pe toată înălțimea mesajului. Acum avatarul stă pe margine, corpul are rândul lui pe toată lățimea, iar ora, butoanele, timpul de citire și chip-urile trec pe rândurile următoare, aliniate cu corpul (modul compact și modul de citire au indentări proprii). Test nou: `tests/message-layout.test.mjs` (63 de verificări la 375, 768, 1280 și 1920 px și în modul compact; pe versiunea 2.4.3 pică 28 dintre ele).
