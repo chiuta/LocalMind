@@ -1,5 +1,9 @@
 # Jurnal de modificări
 
+## 2.4.5 — 2026-11-30
+
+fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
+
 ## 2.4.4 — 2026-11-20
 
 - Reparat: așezarea mesajelor în conversație. Ora, butoanele (✏ 🔊 ☆ 📌), timpul de citire și „Răspunsuri rapide” sunt copii ai aceluiași rând flex ca avatarul și corpul mesajului, deci îl strângeau: într-o conversație încărcată, corpul mesajului AI avea 278 px la 1280 px, 83 px la 768 px și 0 px la 375 px (mesajul nu se vedea), iar chip-urile „Răspunsuri rapide” erau întinse pe toată înălțimea mesajului. Acum avatarul stă pe margine, corpul are rândul lui pe toată lățimea, iar ora, butoanele, timpul de citire și chip-urile trec pe rândurile următoare, aliniate cu corpul (modul compact și modul de citire au indentări proprii). Test nou: `tests/message-layout.test.mjs` (63 de verificări la 375, 768, 1280 și 1920 px și în modul compact; pe versiunea 2.4.3 pică 28 dintre ele).
