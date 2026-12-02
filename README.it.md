@@ -81,7 +81,7 @@ Vedi anche: [VENDOR-README.md](VENDOR-README.md) — Note sul vendoring (cosa è
 
 ## Licenza
 
-MIT — vedi il file LICENSE. L'intestazione di `index.html` diceva in precedenza anche «TRADE-FREE LICENSE v1.0» (a condizione che le opere derivate restino trade-free); è stata unificata (attualmente MIT), e lo spirito trade-free resta un invito, non una condizione legale. I componenti in `vendor/` restano sotto le proprie licenze (vedi «Componenti di terzi»).
+Apache-2.0 — vedi il file LICENSE. L'intestazione di `index.html` diceva in precedenza anche «TRADE-FREE LICENSE v1.0» (a condizione che le opere derivate restino trade-free); è stata unificata (attualmente MIT), e lo spirito trade-free resta un invito, non una condizione legale. I componenti in `vendor/` restano sotto le proprie licenze (vedi «Componenti di terzi»).
 
 ## Audit
 

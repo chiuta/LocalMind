@@ -81,7 +81,7 @@ Lásd még: [VENDOR-README.md](VENDOR-README.md) — Megjegyzések a vendorizál
 
 ## Licenc
 
-MIT — lásd a LICENSE fájlt. Az `index.html` fejléce korábban a „TRADE-FREE LICENSE v1.0”-t is említette (azzal a feltétellel, hogy a származékok trade-free maradnak); ezt egységesítettük (jelenleg MIT), és a trade-free szellem meghívás marad, nem jogi feltétel. A `vendor/` komponensei saját licencük alatt maradnak (lásd „Harmadik féltől származó komponensek”).
+Apache-2.0 — lásd a LICENSE fájlt. Az `index.html` fejléce korábban a „TRADE-FREE LICENSE v1.0”-t is említette (azzal a feltétellel, hogy a származékok trade-free maradnak); ezt egységesítettük (jelenleg MIT), és a trade-free szellem meghívás marad, nem jogi feltétel. A `vendor/` komponensei saját licencük alatt maradnak (lásd „Harmadik féltől származó komponensek”).
 
 ## Audit
 

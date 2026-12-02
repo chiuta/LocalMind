@@ -1,6 +1,6 @@
 # Componente terțe și licențe
 
-`index.html` conține codul propriu al LocalMind (MIT, vezi `LICENSE`). Bibliotecile terțe își păstrează licențele proprii.
+`index.html` conține codul propriu al LocalMind (Apache-2.0, vezi `LICENSE`). Bibliotecile terțe își păstrează licențele proprii.
 Nicio bibliotecă nu se mai încarcă de pe un CDN fără verificare: ce poate sta pe disc este în `vendor/` (servit din aceeași origine; scripturile încărcate dinamic poartă `integrity`/SRI sha384), iar artefactele mari vin de la URL-uri imuabile și se verifică SHA-256 înainte de folosire.
 
 ## În depozit (`vendor/`)
