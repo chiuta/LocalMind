@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "slug": "localmind",
-  "name": "LocalMind v2.4.5 — AI în browser",
-  "version": "2.4.5",
-  "updated": "2026-11-30",
+  "name": "LocalMind v2.4.6 — AI în browser",
+  "version": "2.4.6",
+  "updated": "2026-12-13",
   "description": "Rulează modele AI local în browser, fără cont și fără telemetrie; modelele se descarcă o singură dată de la Hugging Face. Trade-free.",
   "egress": [
     {
@@ -113,7 +113,7 @@
     "localmind.word_goal"
   ],
   "sizeBytes": 1800705,
-  "sha256": "eea9b5d3c6cc6be60165774a947d2331c9f204561a08d9619221197d72162e81",
+  "sha256": "c4f09df02e274369716345efd4991e6590e72e9e4306a36d4e615a15a980d08c",
   "csp": {
     "present": true,
     "directives": {
