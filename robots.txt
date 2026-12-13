@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://localmind.chiuta.ro/sitemap.xml
