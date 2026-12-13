@@ -71,7 +71,7 @@ Les réponses des petits modèles peuvent être erronées, incomplètes ou inven
 
 ## Composants tiers
 
-Le dossier `vendor/` contient des copies de bibliothèques avec leurs propres licences, différentes de MIT : pdf.js (Mozilla, Apache-2.0 — l'avis figure dans l'en-tête du fichier), transformers.js 4.2.0 (Hugging Face, Apache-2.0 selon le projet amont ; le fichier minifié ne contient pas l'avis) et `qrcode.min.js` (qrcodejs, MIT selon le projet amont ; utilisé pour générer des codes QR). La licence MIT s'applique au code de l'auteur, non aux composants tiers. Les modèles téléchargés depuis Hugging Face ont leurs propres licences (par ex. Qwen3 sous Apache-2.0, LFM2 sous la licence Liquid AI). Également dans `vendor/` (voir `NOTICE.md`) : KaTeX 0.16.47 (MIT), Mermaid 11.15.0 (MIT) et les chargeurs d'ONNX Runtime Web (MIT). Pyodide 0.27.0 (MPL-2.0) et les fichiers `.wasm` d'ONNX Runtime ne sont pas dans le dépôt : ils sont téléchargés depuis des URL figées et vérifiés par SHA-256.
+Le dossier `vendor/` contient des copies de bibliothèques avec leurs propres licences : pdf.js (Mozilla, Apache-2.0 — l'avis figure dans l'en-tête du fichier), transformers.js 4.2.0 (Hugging Face, Apache-2.0 selon le projet amont ; le fichier minifié ne contient pas l'avis) et `qrcode.min.js` (qrcodejs, MIT selon le projet amont ; utilisé pour générer des codes QR). La licence Apache-2.0 s'applique au code de l'auteur, non aux composants tiers. Les modèles téléchargés depuis Hugging Face ont leurs propres licences (par ex. Qwen3 sous Apache-2.0, LFM2 sous la licence Liquid AI). Également dans `vendor/` (voir `NOTICE.md`) : KaTeX 0.16.47 (MIT), Mermaid 11.15.0 (MIT) et les chargeurs d'ONNX Runtime Web (MIT). Pyodide 0.27.0 (MPL-2.0) et les fichiers `.wasm` d'ONNX Runtime ne sont pas dans le dépôt : ils sont téléchargés depuis des URL figées et vérifiés par SHA-256.
 
 ## Exécution en local / hors ligne
 
@@ -81,11 +81,11 @@ Voir aussi : [VENDOR-README.md](VENDOR-README.md) — Notes sur le vendoring (ce
 
 ## Licence
 
-MIT — voir le fichier LICENSE. L'en-tête de `index.html` mentionnait auparavant aussi « TRADE-FREE LICENSE v1.0 » (à condition que les œuvres dérivées restent trade-free) ; cela a été unifié (actuellement MIT), et l'esprit trade-free reste une invitation, non une condition légale. Les composants de `vendor/` demeurent sous leurs propres licences (voir « Composants tiers »).
+Apache-2.0 — voir le fichier LICENSE. L'en-tête de `index.html` mentionnait auparavant aussi « TRADE-FREE LICENSE v1.0 » (à condition que les œuvres dérivées restent trade-free) ; cela a été unifié (actuellement Apache-2.0), et l'esprit trade-free reste une invitation, non une condition légale. Les composants de `vendor/` demeurent sous leurs propres licences (voir « Composants tiers »).
 
 ## Audit
 
-2026-10-11 (tour 2) : licence unifiée dans l'en-tête (actuellement MIT) ; badges reformulés ; thème clair réparé (variables `--sf`, `--sf2`, `--tx3` définies pour `body.light-mode` : les boutons de suggestion, `kbd` et les autres surfaces ne restent plus sombres) ; le panneau « Paramètres avancés » (CSS resté dans un bloc inutilisé) se masque désormais correctement, avec un `aria-hidden` vrai.
+2026-10-11 (tour 2) : licence unifiée dans l'en-tête (actuellement Apache-2.0) ; badges reformulés ; thème clair réparé (variables `--sf`, `--sf2`, `--tx3` définies pour `body.light-mode` : les boutons de suggestion, `kbd` et les autres surfaces ne restent plus sombres) ; le panneau « Paramètres avancés » (CSS resté dans un bloc inutilisé) se masque désormais correctement, avec un `aria-hidden` vrai.
 
 2026-10-10 : vérifié dans le navigateur (0 erreur JS au chargement ; aucune requête réseau ne part au chargement) et la CSP de la page. Ajout de noms accessibles, d'une note sur la fiabilité des modèles et des notes ci-dessus sur les licences.
 

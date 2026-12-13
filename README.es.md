@@ -71,7 +71,7 @@ Las respuestas de los modelos pequeños pueden ser erróneas, incompletas o inve
 
 ## Componentes de terceros
 
-La carpeta `vendor/` contiene copias de bibliotecas con licencias propias, distintas de MIT: pdf.js (Mozilla, Apache-2.0 — el aviso está en la cabecera del archivo), transformers.js 4.2.0 (Hugging Face, Apache-2.0 según el proyecto original; el archivo minificado no contiene el aviso) y `qrcode.min.js` (qrcodejs, MIT según el proyecto original; usado para generar códigos QR). La licencia MIT se aplica al código del autor, no a los componentes de terceros. Los modelos descargados de Hugging Face tienen sus propias licencias (p. ej., Qwen3 bajo Apache-2.0, LFM2 bajo la licencia de Liquid AI). También en `vendor/` (véase `NOTICE.md`): KaTeX 0.16.47 (MIT), Mermaid 11.15.0 (MIT) y los cargadores de ONNX Runtime Web (MIT). Pyodide 0.27.0 (MPL-2.0) y los archivos `.wasm` de ONNX Runtime no están en el repositorio: se descargan de URL fijadas y se verifican con SHA-256.
+La carpeta `vendor/` contiene copias de bibliotecas con licencias propias: pdf.js (Mozilla, Apache-2.0 — el aviso está en la cabecera del archivo), transformers.js 4.2.0 (Hugging Face, Apache-2.0 según el proyecto original; el archivo minificado no contiene el aviso) y `qrcode.min.js` (qrcodejs, MIT según el proyecto original; usado para generar códigos QR). La licencia Apache-2.0 se aplica al código del autor, no a los componentes de terceros. Los modelos descargados de Hugging Face tienen sus propias licencias (p. ej., Qwen3 bajo Apache-2.0, LFM2 bajo la licencia de Liquid AI). También en `vendor/` (véase `NOTICE.md`): KaTeX 0.16.47 (MIT), Mermaid 11.15.0 (MIT) y los cargadores de ONNX Runtime Web (MIT). Pyodide 0.27.0 (MPL-2.0) y los archivos `.wasm` de ONNX Runtime no están en el repositorio: se descargan de URL fijadas y se verifican con SHA-256.
 
 ## Ejecución local / sin conexión
 
@@ -81,11 +81,11 @@ Véase también: [VENDOR-README.md](VENDOR-README.md) — Notas sobre el vendori
 
 ## Licencia
 
-MIT — véase el archivo LICENSE. La cabecera de `index.html` decía antes también «TRADE-FREE LICENSE v1.0» (con la condición de que las obras derivadas siguieran siendo trade-free); se ha unificado (actualmente MIT), y el espíritu trade-free sigue siendo una invitación, no una condición legal. Los componentes de `vendor/` siguen bajo sus propias licencias (véase «Componentes de terceros»).
+Apache-2.0 — véase el archivo LICENSE. La cabecera de `index.html` decía antes también «TRADE-FREE LICENSE v1.0» (con la condición de que las obras derivadas siguieran siendo trade-free); se ha unificado (actualmente Apache-2.0), y el espíritu trade-free sigue siendo una invitación, no una condición legal. Los componentes de `vendor/` siguen bajo sus propias licencias (véase «Componentes de terceros»).
 
 ## Auditoría
 
-2026-10-11 (ronda 2): licencia unificada en la cabecera (actualmente MIT); insignias reformuladas; tema claro reparado (variables `--sf`, `--sf2`, `--tx3` definidas para `body.light-mode`: los botones de sugerencia, `kbd` y las demás superficies ya no permanecen oscuros); el panel «Parámetros avanzados» (CSS que quedó en un bloque sin usar) ahora se oculta correctamente, con `aria-hidden` verdadero.
+2026-10-11 (ronda 2): licencia unificada en la cabecera (actualmente Apache-2.0); insignias reformuladas; tema claro reparado (variables `--sf`, `--sf2`, `--tx3` definidas para `body.light-mode`: los botones de sugerencia, `kbd` y las demás superficies ya no permanecen oscuros); el panel «Parámetros avanzados» (CSS que quedó en un bloque sin usar) ahora se oculta correctamente, con `aria-hidden` verdadero.
 
 2026-10-10: verificado en el navegador (0 errores de JS al cargar; al cargar no sale ninguna solicitud de red) y la CSP de la página. Añadidos nombres accesibles, una nota sobre la fiabilidad de los modelos y las notas sobre licencias anteriores.
 

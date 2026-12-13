@@ -71,7 +71,7 @@ A kis modellek válaszai tévesek, hiányosak vagy kitaláltak lehetnek („hall
 
 ## Harmadik féltől származó komponensek
 
-A `vendor/` mappa saját, az MIT-től eltérő licenccel rendelkező könyvtárak másolatait tartalmazza: pdf.js (Mozilla, Apache-2.0 — a közlemény a fájl fejlécében van), transformers.js 4.2.0 (Hugging Face, Apache-2.0 az upstream projekt szerint; a minifikált fájl nem tartalmazza a közleményt) és `qrcode.min.js` (qrcodejs, MIT az upstream projekt szerint; QR-kódok előállítására használják). Az MIT licenc a szerző kódjára vonatkozik, nem a harmadik féltől származó komponensekre. A Hugging Face-ről letöltött modelleknek saját licencük van (pl. a Qwen3 Apache-2.0 alatt, az LFM2 a Liquid AI licence alatt). Szintén a `vendor/` mappában (lásd `NOTICE.md`): KaTeX 0.16.47 (MIT), Mermaid 11.15.0 (MIT) és az ONNX Runtime Web betöltői (MIT). A Pyodide 0.27.0 (MPL-2.0) és az ONNX Runtime `.wasm` fájljai nincsenek a tárolóban: rögzített URL-ekről töltődnek le, és SHA-256-tal ellenőrzöttek.
+A `vendor/` mappa saját licenccel rendelkező könyvtárak másolatait tartalmazza: pdf.js (Mozilla, Apache-2.0 — a közlemény a fájl fejlécében van), transformers.js 4.2.0 (Hugging Face, Apache-2.0 az upstream projekt szerint; a minifikált fájl nem tartalmazza a közleményt) és `qrcode.min.js` (qrcodejs, MIT az upstream projekt szerint; QR-kódok előállítására használják). Az Apache-2.0 licenc a szerző kódjára vonatkozik, nem a harmadik féltől származó komponensekre. A Hugging Face-ről letöltött modelleknek saját licencük van (pl. a Qwen3 Apache-2.0 alatt, az LFM2 a Liquid AI licence alatt). Szintén a `vendor/` mappában (lásd `NOTICE.md`): KaTeX 0.16.47 (MIT), Mermaid 11.15.0 (MIT) és az ONNX Runtime Web betöltői (MIT). A Pyodide 0.27.0 (MPL-2.0) és az ONNX Runtime `.wasm` fájljai nincsenek a tárolóban: rögzített URL-ekről töltődnek le, és SHA-256-tal ellenőrzöttek.
 
 ## Helyi / offline futtatás
 
@@ -81,11 +81,11 @@ Lásd még: [VENDOR-README.md](VENDOR-README.md) — Megjegyzések a vendorizál
 
 ## Licenc
 
-Apache-2.0 — lásd a LICENSE fájlt. Az `index.html` fejléce korábban a „TRADE-FREE LICENSE v1.0”-t is említette (azzal a feltétellel, hogy a származékok trade-free maradnak); ezt egységesítettük (jelenleg MIT), és a trade-free szellem meghívás marad, nem jogi feltétel. A `vendor/` komponensei saját licencük alatt maradnak (lásd „Harmadik féltől származó komponensek”).
+Apache-2.0 — lásd a LICENSE fájlt. Az `index.html` fejléce korábban a „TRADE-FREE LICENSE v1.0”-t is említette (azzal a feltétellel, hogy a származékok trade-free maradnak); ezt egységesítettük (jelenleg Apache-2.0), és a trade-free szellem meghívás marad, nem jogi feltétel. A `vendor/` komponensei saját licencük alatt maradnak (lásd „Harmadik féltől származó komponensek”).
 
 ## Audit
 
-2026-10-11 (2. kör): a fejlécben egységesített licenc (jelenleg MIT); átfogalmazott jelvények; javított világos téma (a `--sf`, `--sf2`, `--tx3` változók definiálva a `body.light-mode`-hoz: a javaslatgombok, a `kbd` és a többi felület már nem marad sötét); a „Speciális paraméterek” panel (a CSS egy nem használt blokkban maradt) most helyesen elrejtődik, igaz `aria-hidden` értékkel.
+2026-10-11 (2. kör): a fejlécben egységesített licenc (jelenleg Apache-2.0); átfogalmazott jelvények; javított világos téma (a `--sf`, `--sf2`, `--tx3` változók definiálva a `body.light-mode`-hoz: a javaslatgombok, a `kbd` és a többi felület már nem marad sötét); a „Speciális paraméterek” panel (a CSS egy nem használt blokkban maradt) most helyesen elrejtődik, igaz `aria-hidden` értékkel.
 
 2026-10-10: ellenőrizve a böngészőben (0 JS-hiba betöltéskor; betöltéskor nem indul hálózati kérés) és az oldal CSP-je. Hozzáadott hozzáférhető nevek, egy megjegyzés a modellek megbízhatóságáról és a fenti licencmegjegyzések.
 
