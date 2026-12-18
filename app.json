@@ -57,6 +57,7 @@
     "SpeechRecognition",
     "clipboard",
     "serviceWorker",
+    "indexedDB",
     "localStorage",
     "Web Crypto",
     "WebGL",
@@ -112,8 +113,8 @@
     "localmind.warmup_disabled",
     "localmind.word_goal"
   ],
-  "sizeBytes": 1804059,
-  "sha256": "7c7a9e3110ecc8aacb2b4b6e5ed1684c694bcd3083407579ca8639650d95e06f",
+  "sizeBytes": 1835189,
+  "sha256": "23b67bc6eb4d884844140fece97abe64289b3abc98ba7d0ed76c45cdd79ea02e",
   "csp": {
     "present": true,
     "directives": {
@@ -161,6 +162,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -172,7 +174,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
@@ -183,6 +185,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -199,5 +202,16 @@
       "rule": "script-unsafe-eval",
       "reason": "motorul de inferență local (transformers.js / ONNX Runtime Web, WebGPU + WASM) folosește eval/new Function pentru kernel-urile compilate; fără el modelele nu rulează în browser"
     }
-  ]
+  ],
+  "quality": {
+    "scores": {
+      "perf": 24,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
