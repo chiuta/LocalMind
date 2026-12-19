@@ -93,6 +93,20 @@ Read from the code of `index.html` (not measured in this review: the Hugging Fac
   - transformers.js, pdf.js, KaTeX 0.16.47, Mermaid 11.15.0, qrcode.js and the ONNX Runtime Web loaders are included locally in the `vendor/` folder of the repository (loaded from the same origin; KaTeX and Mermaid with SRI).
 - The app states "zero network requests during inference": after the model is loaded, generation runs locally.
 
+## Security: Content-Security-Policy (CSP)
+
+The page declares its CSP in a `<meta>` tag. `script-src` allows the page's own files (`'self'`), the SHA-256 hashes of the inline scripts and the two Pyodide scripts by exact URL (loaded with SRI); there is no `'unsafe-inline'` for scripts, and `connect-src` lists exact files and hosts (see "Privacy and network"). Two special keywords stay in `script-src` on purpose:
+
+- `'wasm-unsafe-eval'`: only allows compiling WebAssembly (ONNX Runtime Web, Pyodide); it does not allow `eval()`.
+- `'unsafe-eval'` (declared as the `script-unsafe-eval` exception in `fff.config.json`). It is needed in three places, all verified in the browser:
+  1. the **▶ Run** button of JavaScript code blocks: the code runs with `eval()` inside a `Worker` created from a `blob:` URL (network and storage APIs are removed from the Worker first). A `blob:` Worker inherits the page's CSP, so without the keyword the run stops with "Evaluating a string as JavaScript violates the following Content Security Policy directive…";
+  2. **ONNX Runtime Web on the WebNN path**: the app tries WebNN first when the browser exposes it (`navigator.ml`), and ONNX Runtime's Emscripten (embind) code builds its method callers with `new Function`. Without the keyword, loading a model on WebNN fails with the same message and the fallback to WebGPU/CPU does not recover in the same page load;
+  3. Python code that calls `js.eval(...)` or `js.Function(...)` through Pyodide's `js` module.
+
+**Checked on 2026-12-19** in Chrome 158 (Linux, headless, page served from localhost): the unchanged page compared with a copy whose CSP lacks `'unsafe-eval'`, listening to `securitypolicyviolation`, console errors and page errors. These do **not** need the keyword (identical results, no violation): Pyodide 0.27.0 (start, running Python, 47 standard-library modules imported, JS interop), transformers.js + ONNX Runtime Web on CPU/WASM (SmolLM2-135M-Instruct loaded and used in chat: identical output), creating the WebGPU session, pdf.js (text extraction from a PDF), Mermaid, KaTeX, QR, the 16 export functions, the settings panels, the `.fff.json` copy, model search and the service worker. **Not covered:** WebGPU inference and WebNN on real hardware (the test GPU is SwiftShader: inference fails with a GPU error in both variants), Firefox and Safari, large models, voice dictation.
+
+To drop `'unsafe-eval'` later, the JavaScript runner has to move into a separate sandboxed document (an `<iframe sandbox="allow-scripts">` loaded from its own file, with its own CSP; a `blob:` or `srcdoc` document always inherits the page's CSP) and the WebNN device has to be removed from the automatic choice.
+
 ## Disclaimer
 
 The answers of small models can be wrong, incomplete or made up ("hallucinations"); verify them. The app does not provide medical, legal or financial advice. The "FĂRĂ TELEMETRIE" / "FĂRĂ CONT" badges (the badge tooltip says the same) mean that the app does not send conversations or usage data to a server of the author; the page does, however, contact huggingface.co (model download, search) and cdn.jsdelivr.net (Pyodide, ONNX Runtime), as described above.

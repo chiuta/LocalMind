@@ -65,6 +65,20 @@ A LocalMind (az oldal címében v120) egy csevegőfelület helyben, a böngész�
   - A transformers.js, a pdf.js, a KaTeX 0.16.47, a Mermaid 11.15.0, a qrcode.js és az ONNX Runtime Web betöltői helyben, a tároló `vendor/` mappájában találhatók (ugyanabból az origóból töltődnek; a KaTeX és a Mermaid SRI-vel).
 - Az alkalmazás kijelenti: „nulla hálózati kérés a következtetés közben”: a modell betöltése után a generálás helyben fut.
 
+## Biztonság: Content-Security-Policy (CSP)
+
+Az oldal a CSP-jét egy `<meta>` címkében deklarálja. A `script-src` engedélyezi az oldal saját fájljait (`'self'`), a beágyazott szkriptek SHA-256 hash-eit és a két Pyodide-szkriptet pontos URL-lel (SRI-vel betöltve); szkriptekhez nincs `'unsafe-inline'`, a `connect-src` pedig pontos fájlokat és gazdagépeket sorol fel (lásd „Adatvédelem és hálózat”). A `script-src`-ben szándékosan két különleges kulcsszó marad:
+
+- `'wasm-unsafe-eval'`: csak a WebAssembly fordítását engedi (ONNX Runtime Web, Pyodide); az `eval()`-t nem engedi.
+- `'unsafe-eval'` (a `fff.config.json`-ban `script-unsafe-eval` kivételként deklarálva). Három helyen kell, mindháromat böngészőben ellenőriztük:
+  1. a JavaScript-kódblokkok **▶ Run** gombja: a kód `eval()`-lal fut egy `blob:` URL-ből létrehozott `Worker`-ben (a hálózati és tárolási API-kat előbb eltávolítjuk a Workerből). A `blob:` Worker örökli az oldal CSP-jét; a kulcsszó nélkül a futtatás ezzel a hibával áll le: „Evaluating a string as JavaScript violates the following Content Security Policy directive…”;
+  2. **az ONNX Runtime Web a WebNN-úton**: az alkalmazás először a WebNN-nel próbálkozik, ha a böngésző elérhetővé teszi (`navigator.ml`), és az ONNX Runtime Emscripten- (embind-) kódja `new Function`-nel építi a metódushívóit. A kulcsszó nélkül a modell betöltése WebNN-en ugyanezzel az üzenettel meghiúsul, és a WebGPU-ra/CPU-ra való visszalépés ugyanabban az oldalbetöltésben nem áll helyre;
+  3. a Python-kód, amely a Pyodide `js` moduljával `js.eval(...)`-t vagy `js.Function(...)`-t hív.
+
+**Ellenőrizve 2026-12-19-én** Chrome 158-ban (Linux, fej nélküli mód, az oldalt localhostról szolgálva ki): a változatlan oldal összevetve egy olyan másolattal, amelynek CSP-jéből hiányzik az `'unsafe-eval'`, a `securitypolicyviolation`, a konzolhibák és az oldalhibák figyelésével. A következőknek **nincs** szükségük a kulcsszóra (azonos eredmények, nincs szabálysértés): Pyodide 0.27.0 (indítás, Python futtatása, 47 beimportált szabványos könyvtári modul, JS-együttműködés), transformers.js + ONNX Runtime Web CPU/WASM-on (a SmolLM2-135M-Instruct betöltve és a csevegésben használva: azonos kimenet), a WebGPU-munkamenet létrehozása, a pdf.js (szövegkinyerés PDF-ből), Mermaid, KaTeX, QR, a 16 exportfüggvény, a beállítási panelek, a `.fff.json` másolat, a modellkeresés és a service worker. **Nem lefedett:** a WebGPU-következtetés és a WebNN valódi hardveren (a tesztelt GPU a SwiftShader: a következtetés mindkét változatban GPU-hibával áll le), Firefox és Safari, nagy modellek, hangdiktálás.
+
+Az `'unsafe-eval'` későbbi elhagyásához a JavaScript-futtatót külön, elszigetelt dokumentumba kell áttenni (egy saját fájlból, saját CSP-vel betöltött `<iframe sandbox="allow-scripts">`; a `blob:` vagy `srcdoc` dokumentum mindig örökli az oldal CSP-jét), a WebNN eszközt pedig ki kell venni az automatikus választásból.
+
 ## Felelősségkizárás
 
 A kis modellek válaszai tévesek, hiányosak vagy kitaláltak lehetnek („hallucinációk”); ellenőrizd őket. Az alkalmazás nem ad orvosi, jogi vagy pénzügyi tanácsot. A „FĂRĂ TELEMETRIE” / „FĂRĂ CONT” jelvények (a jelvény buboréksúgója ugyanezt mondja) arra vonatkoznak, hogy az alkalmazás nem küld beszélgetéseket vagy használati adatokat a szerző szerverére; az oldal azonban kapcsolatba lép a huggingface.co-val (modellletöltés, keresés) és a cdn.jsdelivr.net-tel (Pyodide, ONNX Runtime), a fent leírtak szerint.

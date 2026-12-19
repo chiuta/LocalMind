@@ -2,7 +2,7 @@
  "cspExceptions": [
   {
    "rule": "script-unsafe-eval",
-   "reason": "motorul de inferență local (transformers.js / ONNX Runtime Web, WebGPU + WASM) folosește eval/new Function pentru kernel-urile compilate; fără el modelele nu rulează în browser"
+   "reason": "trei dependențe verificate în Chrome 158 (2026-12-19): (1) butonul „▶ Run” al blocurilor JavaScript rulează codul cu eval() într-un Worker creat din blob:, care moștenește CSP-ul paginii; (2) ONNX Runtime Web pe calea WebNN (aleasă automat când browserul expune navigator.ml) creează apelanții de metode cu new Function (embind Emscripten), iar fără 'unsafe-eval' încărcarea modelului eșuează; (3) codul Python care apelează js.eval/js.Function. Nu îl cer: Pyodide (pornire, rulare, importuri, interoperare), transformers.js + ONNX Runtime pe CPU/WASM, sesiunea WebGPU, pdf.js, Mermaid, KaTeX; detalii în README, secțiunea Securitate"
   }
  ],
  "quality": {

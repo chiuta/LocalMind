@@ -113,8 +113,8 @@
     "localmind.warmup_disabled",
     "localmind.word_goal"
   ],
-  "sizeBytes": 1836804,
-  "sha256": "372c721c9b38204a8d13f0cc39fb66efe87d20ac77b42a97cb6ba3a7e8264bfc",
+  "sizeBytes": 1837280,
+  "sha256": "c72e1be34298d8ea892a23cc03af6fe252e713140d34421706420f3267f16d8c",
   "csp": {
     "present": true,
     "directives": {
@@ -200,7 +200,7 @@
   "cspExceptions": [
     {
       "rule": "script-unsafe-eval",
-      "reason": "motorul de inferență local (transformers.js / ONNX Runtime Web, WebGPU + WASM) folosește eval/new Function pentru kernel-urile compilate; fără el modelele nu rulează în browser"
+      "reason": "trei dependențe verificate în Chrome 158 (2026-12-19): (1) butonul „▶ Run” al blocurilor JavaScript rulează codul cu eval() într-un Worker creat din blob:, care moștenește CSP-ul paginii; (2) ONNX Runtime Web pe calea WebNN (aleasă automat când browserul expune navigator.ml) creează apelanții de metode cu new Function (embind Emscripten), iar fără 'unsafe-eval' încărcarea modelului eșuează; (3) codul Python care apelează js.eval/js.Function. Nu îl cer: Pyodide (pornire, rulare, importuri, interoperare), transformers.js + ONNX Runtime pe CPU/WASM, sesiunea WebGPU, pdf.js, Mermaid, KaTeX; detalii în README, secțiunea Securitate"
     }
   ],
   "quality": {

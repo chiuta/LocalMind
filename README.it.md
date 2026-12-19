@@ -65,6 +65,20 @@ LocalMind (v120 nel titolo della pagina) è un'interfaccia di chat con modelli l
   - transformers.js, pdf.js, KaTeX 0.16.47, Mermaid 11.15.0, qrcode.js e i loader di ONNX Runtime Web sono inclusi in locale nella cartella `vendor/` del repository (caricati dalla stessa origine; KaTeX e Mermaid con SRI).
 - L'app dichiara «zero richieste di rete durante l'inferenza»: dopo il caricamento del modello, la generazione gira in locale.
 
+## Sicurezza: Content-Security-Policy (CSP)
+
+La pagina dichiara la propria CSP in un tag `<meta>`. `script-src` consente i file della pagina (`'self'`), gli hash SHA-256 degli script inline e i due script di Pyodide con URL esatto (caricati con SRI); non c'è `'unsafe-inline'` per gli script e `connect-src` elenca file e host esatti (vedi «Privacy e rete»). Due parole chiave speciali restano volutamente in `script-src`:
+
+- `'wasm-unsafe-eval'`: consente solo la compilazione di WebAssembly (ONNX Runtime Web, Pyodide); non consente `eval()`.
+- `'unsafe-eval'` (dichiarata come eccezione `script-unsafe-eval` in `fff.config.json`). Serve in tre punti, tutti verificati nel browser:
+  1. il pulsante **▶ Run** dei blocchi di codice JavaScript: il codice viene eseguito con `eval()` in un `Worker` creato da un URL `blob:` (le API di rete e di archiviazione vengono prima rimosse dal Worker). Un Worker `blob:` eredita la CSP della pagina; senza la parola chiave l'esecuzione si interrompe con «Evaluating a string as JavaScript violates the following Content Security Policy directive…»;
+  2. **ONNX Runtime Web sul percorso WebNN**: l'app prova prima WebNN quando il browser lo espone (`navigator.ml`) e il codice Emscripten (embind) di ONNX Runtime costruisce i propri invocatori di metodi con `new Function`. Senza la parola chiave, il caricamento di un modello su WebNN fallisce con lo stesso messaggio e il ripiego su WebGPU/CPU non si riprende nello stesso caricamento della pagina;
+  3. il codice Python che chiama `js.eval(...)` o `js.Function(...)` tramite il modulo `js` di Pyodide.
+
+**Verificato il 2026-12-19** in Chrome 158 (Linux, headless, pagina servita da localhost): la pagina invariata confrontata con una copia la cui CSP non ha `'unsafe-eval'`, ascoltando `securitypolicyviolation`, gli errori della console e gli errori di pagina. Questi **non** richiedono la parola chiave (risultati identici, nessuna violazione): Pyodide 0.27.0 (avvio, esecuzione di Python, 47 moduli della libreria standard importati, interoperabilità con JS), transformers.js + ONNX Runtime Web su CPU/WASM (SmolLM2-135M-Instruct caricato e usato in chat: output identico), la creazione della sessione WebGPU, pdf.js (estrazione del testo da un PDF), Mermaid, KaTeX, QR, le 16 funzioni di esportazione, i pannelli delle impostazioni, la copia `.fff.json`, la ricerca di modelli e il service worker. **Non coperto:** inferenza WebGPU e WebNN su hardware reale (la GPU di prova è SwiftShader: l'inferenza fallisce con un errore GPU in entrambe le varianti), Firefox e Safari, modelli grandi, dettatura vocale.
+
+Per eliminare `'unsafe-eval'` in futuro, l'esecutore JavaScript deve passare in un documento isolato separato (un `<iframe sandbox="allow-scripts">` caricato da un file proprio, con una CSP propria; un documento `blob:` o `srcdoc` eredita sempre la CSP della pagina) e il dispositivo WebNN va tolto dalla scelta automatica.
+
 ## Avvertenza
 
 Le risposte dei modelli piccoli possono essere sbagliate, incomplete o inventate («allucinazioni»); verificale. L'app non offre consigli medici, legali o finanziari. I badge «FĂRĂ TELEMETRIE» / «FĂRĂ CONT» (il tooltip del badge dice lo stesso) significano che l'app non invia le conversazioni né i dati di utilizzo a un server dell'autore; la pagina contatta tuttavia huggingface.co (scaricamento dei modelli, ricerca) e cdn.jsdelivr.net (Pyodide, ONNX Runtime), come descritto sopra.
