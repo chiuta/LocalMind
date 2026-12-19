@@ -113,8 +113,8 @@
     "localmind.warmup_disabled",
     "localmind.word_goal"
   ],
-  "sizeBytes": 1837280,
-  "sha256": "c72e1be34298d8ea892a23cc03af6fe252e713140d34421706420f3267f16d8c",
+  "sizeBytes": 1838331,
+  "sha256": "82c60a56e3b52ca35cf58ccffe644a0e8d84be866773b88f3e38600f3f1ca678",
   "csp": {
     "present": true,
     "directives": {
