@@ -113,8 +113,8 @@
     "localmind.warmup_disabled",
     "localmind.word_goal"
   ],
-  "sizeBytes": 1838331,
-  "sha256": "82c60a56e3b52ca35cf58ccffe644a0e8d84be866773b88f3e38600f3f1ca678",
+  "sizeBytes": 1840769,
+  "sha256": "ebfca29f4eb10c09323566c34fa1dfcb5673a16b600adc66e336a256cdd99454",
   "csp": {
     "present": true,
     "directives": {
@@ -127,7 +127,7 @@
       "base-uri": "'self'",
       "form-action": "'self'",
       "worker-src": "'self' blob:",
-      "script-src": "'self' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.asm.js sha256×10",
+      "script-src": "'self' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.asm.js sha256×11",
       "connect-src": "'self' https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.asm.wasm https://cdn.jsdelivr.net/pyodide/v0.27.0/full/python_stdlib.zip https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide-lock.json https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist/ort-wasm-simd-threaded.asyncify.wasm https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist/ort-wasm-simd-threaded.wasm https://huggingface.co https://*.huggingface.co https://cdn-lfs.huggingface.co https://cdn-lfs-us-1.huggingface.co https://hf.co https://*.hf.co blob: data:",
       "manifest-src": "'self'",
       "upgrade-insecure-requests": "''"
